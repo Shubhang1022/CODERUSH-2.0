@@ -606,6 +606,17 @@
   }
   .reg-fee span { font-size: 1rem; color: var(--muted); vertical-align: middle; }
 
+  .reg-btn {
+    font-size: 1rem; padding: 1rem 2.5rem;
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    text-decoration: none; white-space: nowrap;
+  }
+  .btn-arrow { flex-shrink: 0; }
+  @media (max-width: 480px) {
+    .reg-btn { flex-direction: column; gap: 0.1rem; padding: 0.85rem 1.75rem; font-size: 0.9rem; }
+    .btn-arrow { font-size: 1.1rem; }
+  }
+
   /* ── FOOTER ── */
   footer {
     background: var(--surface); border-top: 1px solid var(--border);
@@ -762,7 +773,7 @@
         <div class="section-tag">// what is this</div>
         <h2 class="section-title">One Day.<br>Infinite Ideas.</h2>
         <p class="section-desc">CodeRush 2.0 is an intensive, time-bound hackathon open to all undergraduate students at BBDNIIT. Teams design, prototype, and demo real-world solutions in a single thrilling day.</p>
-        <p class="section-desc" style="margin-top:-1.5rem">The theme and problem statements will be announced <strong style="color:var(--accent)">two weeks before the event</strong>. Teams may pick from curated problems or propose their own within the theme.</p>
+        <p class="section-desc" style="margin-top:-1.5rem">The theme and problem statements will be announced <strong style="color:var(--accent)">two days before the event</strong>. Teams may pick from curated problems or propose their own within the theme.</p>
       </div>
       <div class="about-points">
         <div class="about-point">
@@ -975,7 +986,9 @@
       <p>Register your team and secure your spot before seats fill up.</p>
     </div>
     <div class="reg-fee">₹40 <span>/ person</span></div>
-    <button class="btn-primary" style="font-size:1rem;padding:1rem 2.5rem"><a class="btn-primary " href="https://docs.google.com/forms/d/e/1FAIpQLScW5hra1ZeUD800shybXTgrfvLgZjkXUqC7Tujda9FJL6TNiA/viewform">Register Your Team →</a></button>
+    <a class="btn-primary reg-btn" href="https://docs.google.com/forms/d/e/1FAIpQLScW5hra1ZeUD800shybXTgrfvLgZjkXUqC7Tujda9FJL6TNiA/viewform" target="_blank">
+      <span>Register Your Team</span><span class="btn-arrow">→</span>
+    </a>
   </div>
 </section>
 
