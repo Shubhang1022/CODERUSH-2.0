@@ -288,6 +288,55 @@
     .hfi-1, .hfi-2, .hfi-3, .hfi-4 { display: none; }
   }
 
+  /* mobile logo beside title — hidden on desktop, shown on mobile/tablet */
+  .hero-title-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.25rem;
+  }
+  .hero-title-row::after {
+    display: none;
+  }
+  @media (max-width: 900px) {
+    .hero-title-row {
+      gap: 1.25rem;
+      padding: 0 0.5rem;
+    }
+    .hero-title-row::before {
+      content: '';
+      display: block;
+      width: 2px;
+      height: 70px;
+      background: linear-gradient(to bottom, transparent, var(--accent), transparent);
+      flex-shrink: 0;
+      order: 2;
+    }
+    .mobile-logo { order: 1; }
+    .hero-title   { order: 3; }
+  }
+  .mobile-logo {
+    display: none;
+    height: 80px;
+    width: 80px;
+    object-fit: contain;
+    border-radius: 12px;
+    border: 1px solid rgba(0,229,255,0.3);
+    padding: 6px;
+    background: var(--card);
+    flex-shrink: 0;
+    position: relative;
+    animation: logoPulse 3s ease-in-out infinite;
+    box-shadow: 0 0 0 0 rgba(0,229,255,0.4);
+  }
+  @keyframes logoPulse {
+    0%, 100% { box-shadow: 0 0 12px rgba(0,229,255,0.3), 0 0 0 0 rgba(0,229,255,0.15); }
+    50%       { box-shadow: 0 0 24px rgba(0,229,255,0.6), 0 0 0 8px rgba(0,229,255,0); }
+  }
+  @media (max-width: 900px) {
+    .mobile-logo { display: block; }
+  }
+
   /* ── HERO ── */
   #hero {
     min-height: 100vh;
@@ -620,7 +669,7 @@
 
   <!-- Floating images around the title -->
   <div class="hero-float-img hfi-1">
-    <img src="images/371ba38b-8a03-4bff-916c-c3fa5396ceda.jpg" alt="Hackathon vibe">
+    <img src="images/BBDNIIT logo.jpg" alt="Hackathon vibe">
   </div>
   <div class="hero-float-img hfi-2">
     <img src="images/WhatsApp Image 2026-04-01 at 7.07.43 PM.jpeg" alt="Event">
@@ -629,17 +678,20 @@
     <img src="images/images.png" alt="Tech">
   </div>
   <div class="hero-float-img hfi-4">
-    <img src="images/BBDNIIT logo.jpg" alt="BBDNIIT">
+    <img src="images/371ba38b-8a03-4bff-916c-c3fa5396ceda.jpg" alt="BBDNIIT">
   </div>
 
   <div class="hero-content">
     <!-- College logo above title -->
     
     <div class="hero-tag">&#x2726; BBDNIIT &nbsp;·&nbsp; B.Tech CSE &nbsp;·&nbsp; April 13, 2026</div>
-    <h1 class="hero-title">
-      <span class="line1">CODE</span>
-      <span class="line2">RUSH 2.0</span>
-    </h1>
+    <div class="hero-title-row">
+      <img class="mobile-logo" src="images/BBDNIIT logo.jpg" alt="BBDNIIT Logo">
+      <h1 class="hero-title">
+        <span class="line1">CODE</span>
+        <span class="line2">RUSH 2.0</span>
+      </h1>
+    </div>
     <p class="hero-subtitle">A one-day hackathon where ideas collide with code. Build fast, think bold, and compete for glory.</p>
     <div class="hero-meta">
       <div class="meta-item"><span class="icon">📅</span> April 13, 2026</div>
