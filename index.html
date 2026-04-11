@@ -533,6 +533,107 @@
   .tl-item.highlight .tl-dot { background: var(--accent2); box-shadow: 0 0 10px rgba(255,61,110,0.5); }
   .tl-item.highlight .tl-body h4 { color: var(--accent2); }
 
+  /* ── TRACKS ── */
+  .tracks-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5rem;
+  }
+  .track-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 2rem 1.75rem;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+    cursor: default;
+  }
+  .track-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 3px;
+  }
+  .track-card[data-color="cyan"]::before   { background: var(--accent); }
+  .track-card[data-color="pink"]::before   { background: var(--accent2); }
+  .track-card[data-color="green"]::before  { background: var(--accent3); }
+  .track-card[data-color="orange"]::before { background: #ff9f43; }
+
+  .track-card:hover { transform: translateY(-5px); }
+  .track-card[data-color="cyan"]:hover   { border-color: var(--accent);  box-shadow: 0 8px 32px rgba(0,229,255,0.12); }
+  .track-card[data-color="pink"]:hover   { border-color: var(--accent2); box-shadow: 0 8px 32px rgba(255,61,110,0.12); }
+  .track-card[data-color="green"]:hover  { border-color: var(--accent3); box-shadow: 0 8px 32px rgba(168,255,62,0.12); }
+  .track-card[data-color="orange"]:hover { border-color: #ff9f43;        box-shadow: 0 8px 32px rgba(255,159,67,0.12); }
+
+  .track-number {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    color: var(--muted);
+  }
+  .track-icon { font-size: 2rem; line-height: 1; }
+  .track-name {
+    font-size: 1.1rem;
+    font-weight: 800;
+    margin-top: 0.25rem;
+  }
+  .track-subtitle {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--accent);
+    letter-spacing: 0.05em;
+    margin-top: -0.25rem;
+  }
+  .track-card[data-color="pink"]   .track-subtitle { color: var(--accent2); }
+  .track-card[data-color="green"]  .track-subtitle { color: var(--accent3); }
+  .track-card[data-color="orange"] .track-subtitle { color: #ff9f43; }
+  .track-desc {
+    color: var(--muted);
+    font-size: 0.85rem;
+    line-height: 1.65;
+    flex: 1;
+  }
+  .track-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 0.25rem;
+  }
+  .track-tags span {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.08em;
+    padding: 0.25rem 0.6rem;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    border-radius: 2px;
+  }
+  .track-ps-btn {
+    margin-top: 1rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 0.55rem 1.1rem;
+    border: 1px solid var(--border);
+    color: var(--text);
+    align-self: flex-start;
+    transition: background 0.2s, border-color 0.2s, color 0.2s;
+    clip-path: polygon(6px 0%, 100% 0%, calc(100% - 6px) 100%, 0% 100%);
+  }
+  .track-card[data-color="cyan"]   .track-ps-btn:hover { background: var(--accent);  border-color: var(--accent);  color: var(--bg); }
+  .track-card[data-color="pink"]   .track-ps-btn:hover { background: var(--accent2); border-color: var(--accent2); color: #fff; }
+  .track-card[data-color="green"]  .track-ps-btn:hover { background: var(--accent3); border-color: var(--accent3); color: var(--bg); }
+  .track-card[data-color="orange"] .track-ps-btn:hover { background: #ff9f43;        border-color: #ff9f43;        color: var(--bg); }
+  .ps-icon { font-size: 0.9rem; }
+
   /* ── PRIZES ── */
   .prizes-grid {
     display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem;
@@ -660,6 +761,7 @@
   <div class="nav-logo">Code<span>Rush</span> 2.0</div>
   <ul class="nav-links" id="navLinks">
     <li><a href="#about">About</a></li>
+    <li><a href="#tracks">Tracks</a></li>
     <li><a href="#schedule">Schedule</a></li>
     <li><a href="#prizes">Prizes</a></li>
     <li><a href="#criteria">Judging</a></li>
@@ -707,7 +809,7 @@
     <div class="hero-meta">
       <div class="meta-item"><span class="icon">📅</span> April 13, 2026</div>
       <div class="meta-item"><span class="icon">⏱</span> 9:00 AM – 5:00 PM</div>
-      <div class="meta-item"><span class="icon">📍</span> Seminar Hall / Auditorium</div>
+      <div class="meta-item"><span class="icon">📍</span> Dr. Akhilesh Das Gupta Auditorium</div>
       <div class="meta-item"><span class="icon">👥</span> 100–400 students</div>
     </div>
     <div class="hero-btns">
@@ -767,7 +869,7 @@
       <div>
         <div class="section-tag">// what is this</div>
         <h2 class="section-title">One Day.<br>Infinite Ideas.</h2>
-        <p class="section-desc">CodeRush 2.0 is an intensive, time-bound hackathon open to all undergraduate students at BBDNIIT. Teams design, prototype, and demo real-world solutions in a single thrilling day.</p>
+        <p class="section-desc">CodeRush 2.0 is an intensive, time-bound hackathon open to all Colleges. Teams design, prototype, and demo real-world solutions in a single thrilling day.</p>
         <p class="section-desc" style="margin-top:-1.5rem">The theme and problem statements will be announced <strong style="color:var(--accent)">two days before the event</strong>. Teams may pick from curated problems or propose their own within the theme.</p>
       </div>
       <div class="about-points">
@@ -806,6 +908,68 @@
 
 <div class="divider"></div>
 
+<!-- TRACKS -->
+<section id="tracks">
+  <div class="section-inner">
+    <div class="section-tag">// problem statements</div>
+    <h2 class="section-title">Hackathon Tracks</h2>
+    <p class="section-desc">Pick your battlefield. Each track comes with curated problem statements designed to push your limits.</p>
+    <div class="tracks-grid">
+
+      <div class="track-card" data-color="cyan">
+        <div class="track-number">01</div>
+        <div class="track-icon">💡</div>
+        <h3 class="track-name">Open Innovation</h3>
+        <p class="track-subtitle">Limitless Creativity, Boundless Technology</p>
+        <p class="track-desc">Build anything innovative using AI, Web3, FinTech, or DevTools — no limits, just impact.</p>
+        <div class="track-tags"><span>AI</span><span>Web3</span><span>FinTech</span><span>DevTools</span></div>
+        <a class="track-ps-btn" href="images/PS(1).pdf" target="_blank">
+          <span>Show PS</span><span class="ps-icon">↗</span>
+        </a>
+      </div>
+
+      <div class="track-card" data-color="pink">
+        <div class="track-number">02</div>
+        <div class="track-icon">🏫</div>
+        <h3 class="track-name">Smart Campus Solution</h3>
+        <p class="track-subtitle">Innovate Your Backyard</p>
+        <p class="track-desc">Solve real college problems like attendance, resources, and student utilities.</p>
+        <div class="track-tags"><span>Attendance</span><span>Resources</span><span>Utilities</span></div>
+        <a class="track-ps-btn" href="images/PS(1).pdf" target="_blank">
+          <span>Show PS</span><span class="ps-icon">↗</span>
+        </a>
+      </div>
+
+      <div class="track-card" data-color="green">
+        <div class="track-number">03</div>
+        <div class="track-icon">🏥</div>
+        <h3 class="track-name">Health Tech for All</h3>
+        <p class="track-subtitle">Engineering a Healthier Tomorrow</p>
+        <p class="track-desc">Create tech solutions for accessible healthcare, mental wellness, and emergency response.</p>
+        <div class="track-tags"><span>Healthcare</span><span>Wellness</span><span>Emergency</span></div>
+        <a class="track-ps-btn" href="images/PS(1).pdf" target="_blank">
+          <span>Show PS</span><span class="ps-icon">↗</span>
+        </a>
+      </div>
+
+      <div class="track-card" data-color="orange">
+        <div class="track-number">04</div>
+        <div class="track-icon">🌍</div>
+        <h3 class="track-name">Social Impact</h3>
+        <p class="track-subtitle">Coding for the Greater Good</p>
+        <p class="track-desc">Build solutions for sustainability, education, safety, and community welfare.</p>
+        <div class="track-tags"><span>Sustainability</span><span>Education</span><span>Safety</span></div>
+        <a class="track-ps-btn" href="images/PS(1).pdf" target="_blank">
+          <span>Show PS</span><span class="ps-icon">↗</span>
+        </a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
 <!-- SCHEDULE -->
 <section id="schedule">
   <div class="section-inner">
@@ -814,40 +978,23 @@
     <p class="section-desc">A full day of building, presenting, and celebrating innovation.</p>
     <div class="timeline">
       <div class="tl-item">
-        <div class="tl-time">9:00 – 9:30 AM</div>
+        <div class="tl-time">8:30 – 10:00 AM</div>
         <div class="tl-line"><div class="tl-dot"></div><div class="tl-connector"></div></div>
         <div class="tl-body"><h4>Participant Registration</h4><p>Check in, collect kits, form teams.</p></div>
       </div>
-      <div class="tl-item">
-        <div class="tl-time">9:30 – 10:00 AM</div>
-        <div class="tl-line"><div class="tl-dot"></div><div class="tl-connector"></div></div>
-        <div class="tl-body"><h4>Inauguration & Theme Briefing</h4><p>Welcome address, rules overview, theme announcement.</p></div>
-      </div>
+     
       <div class="tl-item highlight">
-        <div class="tl-time">10:00 AM – 1:00 PM</div>
+        <div class="tl-time">10:00 AM – 3:00 PM</div>
         <div class="tl-line"><div class="tl-dot"></div><div class="tl-connector"></div></div>
-        <div class="tl-body"><h4>⚡ Hacking Session — Phase 1</h4><p>3 hours of focused building. Define, design, develop.</p></div>
+        <div class="tl-body"><h4>⚡ Hacking Session </h4><p>5 hours of focused building. Define, design, develop.</p></div>
       </div>
+      
       <div class="tl-item">
-        <div class="tl-time">1:00 – 1:30 PM</div>
-        <div class="tl-line"><div class="tl-dot"></div><div class="tl-connector"></div></div>
-        <div class="tl-body"><h4>Lunch Break</h4><p>Refuel and recharge for the final stretch.</p></div>
-      </div>
-      <div class="tl-item highlight">
-        <div class="tl-time">1:30 – 4:00 PM</div>
-        <div class="tl-line"><div class="tl-dot"></div><div class="tl-connector"></div></div>
-        <div class="tl-body"><h4>⚡ Hacking Session — Phase 2</h4><p>Final push. Polish your prototype and prepare the demo.</p></div>
-      </div>
-      <div class="tl-item">
-        <div class="tl-time">4:00 – 4:45 PM</div>
+        <div class="tl-time">3:00 – 5:00 PM</div>
         <div class="tl-line"><div class="tl-dot"></div><div class="tl-connector"></div></div>
         <div class="tl-body"><h4>Project Presentations & Judging</h4><p>Teams present to the jury. Q&A and evaluation.</p></div>
       </div>
-      <div class="tl-item">
-        <div class="tl-time">4:45 – 5:00 PM</div>
-        <div class="tl-line"><div class="tl-dot"></div><div class="tl-connector"></div></div>
-        <div class="tl-body"><h4>Prize Distribution & Closing</h4><p>Winners announced, certificates distributed, closing remarks.</p></div>
-      </div>
+     
     </div>
   </div>
 </section>
@@ -859,36 +1006,29 @@
   <div class="section-inner">
     <div class="section-tag">// recognition</div>
     <h2 class="section-title">Prizes & Awards</h2>
-    <p class="section-desc">All participants receive digital certificates. Top teams win cash, trophies, and mentorship.</p>
+    <p class="section-desc">All participants receive digital certificates. Top teams win cash and Goodies.</p>
     <div class="prizes-grid">
       <div class="prize-card gold">
         <div class="prize-emoji">🥇</div>
         <div class="prize-position">1st Place</div>
-        <div class="prize-amount">TBA</div>
-        <div class="prize-includes">Cash Prize<br>Certificate + Trophy<br>Mentorship Opportunity</div>
+        <div class="prize-amount">4000 CASH + 1000 WORTH GOODIES</div>
+        <div class="prize-includes">Cash Prize<br>Medals</div>
       </div>
       <div class="prize-card silver">
         <div class="prize-emoji">🥈</div>
         <div class="prize-position">2nd Place</div>
-        <div class="prize-amount">TBA</div>
-        <div class="prize-includes">Cash Prize<br>Certificate + Trophy<br>Inter-college Recommendation</div>
+        <div class="prize-amount">2500 CASH + 1000 WORTH GOODIES</div>
+        <div class="prize-includes">Cash Prize<br>Medals</div>
       </div>
       <div class="prize-card bronze">
         <div class="prize-emoji">🥉</div>
         <div class="prize-position">3rd Place</div>
-        <div class="prize-amount">TBA</div>
-        <div class="prize-includes">Cash Prize<br>Certificate + Medal<br>Special Recognition</div>
+        <div class="prize-amount">1500 CASH + 1000 WORTH GOODIES</div>
+        <div class="prize-includes">Cash Prize<br>Medals</div>
       </div>
-      <div class="prize-card special">
-        <div class="prize-emoji">✨</div>
-        <div class="prize-position">Best Innovation</div>
-        <div class="prize-amount">TBA</div>
-        <div class="prize-includes">Special Citation<br>Certificate<br>Feature on College Portal</div>
-      </div>
+     
     </div>
-    <p style="color:var(--muted);font-size:0.82rem;margin-top:1.5rem;font-family:'Space Mono',monospace">
-      * Prize amounts will be announced once budget approval is confirmed.
-    </p>
+    
   </div>
 </section>
 
@@ -993,7 +1133,7 @@
   <div class="footer-divider"></div>
   <p>Organised by <strong style="color:var(--text)">CodeRush Club</strong> &nbsp;·&nbsp; B.Tech CSE<br>
   Babu Banarasi Das Northern India Institute of Technology, Lucknow<br>
-  <span style="font-size:0.78rem">April 13, 2026 &nbsp;·&nbsp; 9:00 AM – 5:00 PM &nbsp;·&nbsp; Seminar Hall / Main Auditorium</span></p>
+  <span style="font-size:0.78rem">April 13, 2026 &nbsp;·&nbsp; 9:00 AM – 5:00 PM &nbsp;·&nbsp; Dr. Akhilesh Das Gupta Auditorium</span></p>
 </footer>
 
 <script>
